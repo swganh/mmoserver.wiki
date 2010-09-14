@@ -8,6 +8,6 @@ h1. Tuesday (May 04, 2010) - Merge List
 
 |<.  "issue0001672":http://bugtracker.swganh.org/view.php?id=1672 |=. *{color:red}MERGE* |<. redid movingobject movemet code  |
 |<.  "issue0001811":http://bugtracker.swganh.org/view.php?id=1811 |=. *{color:red}MERGE* |<. foraging will not crash the server anymore on success. ||<. -- |=. *{color:green}DONE* |<. -- |
-|<.  "issue0001812":http://bugtracker.swganh.org/view.php?id=1812 |=. *{color:red}MERGE* |<. Bazaar and trade fixes. ||<. -- |=. *{color:red}MERGE* |<. -- |
+|<.  "issue0001812":http://bugtracker.swganh.org/view.php?id=1812 |=. *{color:red}MERGE* |<. Bazaar and trade fixes. ||<. -- |=. *{color:red}WAITING FOR REVIEW* |<. -- |
 |<. -- |=. *{color:red}MERGE* |<. -- |
 |<. -- |=. *{color:orange}ONGOING* |<. -- |
