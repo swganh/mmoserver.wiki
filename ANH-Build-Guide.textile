@@ -41,6 +41,7 @@ git config --global user.name "username"
 git config --global user.email "email@address"
 git config --global github.user username
 git config --global github.token git_api_key
+
 git clone git@github.com:swganh/mmoserver.git
 git clone git@github.com:swganh/mmoserverdb.git
 </code>
@@ -60,7 +61,7 @@ cd ..
 </code>
 </pre>
 
-Those commands will switch your source code to the lastest development branch which means the most up to date peer reviewed ANH code available.
+Those commands will switch your source code to the lastest development branch which means the most up to date peer reviewed ANH code available (Note this code might not be stable).
 
 Now we have the source code, it is time to install the DB.
 
@@ -88,13 +89,13 @@ Once the installer is done it is time to build the server itself.
 
 h1. Part 4 - Building the server
 
-run buildserver.bat in the mmoserver folder.
+run buildserver.bat which can be found in the mmoserver folder. 
 
-This might take a while... The server downloads all dependencies and builds them, it also downloads the tatooine heighmap and then builds the servers themselves. While waiting the eternity it takes for the first build, you can skip to the next section as there is some DB config we can do.
+This should take care of the build process for you automagically, but it might take a while... The server downloads all dependencies and builds them, it also downloads the tatooine heighmap and then builds the servers themselves. While waiting the eternity it takes for the first build, you can skip to the next section as there is some DB config we can do.
 
 h1. Part 5 - DB & Server Config
 
-Execute the following SQL queries (use whatever tool you feel most comfortable with. MySQL Tools/workbench will work fine). Note replace address with the IP address of your server
+Execute the following SQL queries (use whatever tool you feel most comfortable with. MySQL Tools/workbench will work fine). Note replace 127.0.0.1 with the IP address of where your Connectionserver will be listening.
 <pre>
 <code>
 use swganh;
@@ -103,7 +104,7 @@ update galaxy set address='127.0.0.1' where galaxy_id=2;
 </code>
 </pre>
 
-In order to create accounts you can run the following sql command:
+In order to create accounts you can run the following sql command (Once snow fixes the procedure):
 <pre>
 <code>
 CALL sp_AdminAddAccount(username, password, email)
@@ -118,18 +119,20 @@ ONLY if this is the case, you will need to alter the BindAddress (to match the I
 
 h1. Part 6 - Running the server
 
-Once the server has finished building the executable files should be located at mmoserver\bin\Debug\
+Once the server has finished building the executable files can be found at mmoserver\bin\Debug\
 You can use the provided ServerStart.bat, or you can start each server manually.
 
-If you are starting manually, please ensure that Connectionserver is started first, and note that when you start a ZoneServer you will be asked to type in which zone you wish to start.
+If you are starting manually, please ensure that Connectionserver is started first, and note that when you start a ZoneServer you will be asked to type in the name of the zone you wish to start.
 
-The server (by default) will not show as 'loading...' to clients until 2 zones - tutorial and tatooine are fully started as well as the other non zone servers.
+The server will show as 'loading...' to clients until at least 2 specific zones - tutorial and tatooine are fully started as well as the other non zone servers.
 
-Also note that when you start the zone server some systems will show as [fail]. This is not necessarily a problem. [fail] simply means the data was not available in the database...which for a new server is to be expected (no characters, or player houses etc). [fail] is only a problem if EVERYTHING shows as [fail].
+Also note that when you start the zone server some systems will show as [fail]. This is not necessarily a problem. [fail] simply means the data was not found in the database...which for a new server is to be expected (no characters, or player houses etc). 
 
-Once both zoneservers have successfulyl started, a client it ready to login.
+[fail] is only a problem if EVERYTHING shows as [fail].
 
-You can tell a zoneserver has finished loading when you see text like as below:
+Once both zoneservers have successfully started, a client it ready to login.
+
+You can tell a zoneserver has finished loading when you see text similar to below:
 <pre>
 <code>
 [14:11:24]WARNING: SYNCHRONOUS SQL STATEMENT: UPDATE config_process_list SET address='127.0.0.1', port=5009, status=2 WHERE name='tatooine';
@@ -142,13 +145,13 @@ You can tell a zoneserver has finished loading when you see text like as below:
 
 h1. Part 7 - Clients
 
-The purpose of this is to get the server up and running, but it is important to devote a little time to clients for completeness.
+The purpose of this guide is to get the server up and running, but it is important to devote a little time to clients for completeness.
 
-ANH recommend only using official SWG install disks. Pirated copies are not supported, and although they *may* technically work, they might be infected with malware - not to mention the violation of SOE's copyright.
+*ANH recommend only using official SWG installs*. Pirated copies are not officially supported, and although they *may* technically work, they might be infected with malware - not to mention the violation of SOE's copyright. ANH under no circumstances condone the infringement of SOE's copyright.
 
-Once a client is installed, it must be patched to at least 14.1. ANH support using a live install, so those who still have active SWG subscriptions can use their existing installs.
+Once a client is installed, it must be patched to at least 14.1. ANH support using a live install, so those who still have active SWG subscriptions can use their existing installs. As with the SWG installation - it is up to you to patch your client from legitimate sources.
 
-Once the client is installed nad patched you need to also install ANHs custom SWG client available from github downloads section. This installer creates a subdir in your existing SWG installation with all ANH specific stuff.
+Once the client is installed and patched you need to also install ANHs custom SWG client available from github downloads section. This installer creates a subdir in your existing SWG installation with all ANH specific stuff.
 
 The ANH client comes with config to conenct to ANH's private TC. Unless you have a tester/dev account, this will not be available to you and so you need to alter the swg2uu_login.cfg file to point to the login server you wish to connect to.
 
