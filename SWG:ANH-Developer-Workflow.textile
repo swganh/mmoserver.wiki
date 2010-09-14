@@ -1,0 +1,5 @@
+Part way into the preparation of this documentation the writer stumbled upon an article just written that precisely describes the workflow that the SWG:ANH team is embracing. Please read the below article before returning to this documentation. 
+
+"A successful Git branching model":http://nvie.com/git-model
+
+Many terms found in the article are used in the below documentation such as develop, feature and hotfix branches. Please refer back to the above if further clarification on such terms is needed. Below is the overview image from the above article kept here for easy reference while reading the rest of this document.
