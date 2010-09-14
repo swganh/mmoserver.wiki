@@ -1,11 +1,11 @@
 Welcome to the mmoserver wiki!
 
-h1. Merge Schedule for May 2010
+h1. Merge Schedule for 2010
 
-{background:#ddd}. |_. Su |_. Mo |_. Tu |_. We |_. Th |_. Fr |_. Sa |
-| | | | | | |=. *{color:green}[[01|20100501]]* |
-| 02 | 03 |=. *{color:green}[[04|20100504]]* | 05 | 06 | 07 |=. *{color:green}[[08|20100508]]* |
-| 09 | 10 |=. *{color:green}[[11|20100511]]* | 12 | 13 | 14 |=. *{color:green}[[15|20100515]]* |
-| 16 | 17 |=. *{color:green}[[18|20100518]]* | 19 | 20 | 21 |=. *{color:green}[[22|20100522]]* |
-| 23 | 24 |=. *{color:green}[[25|20100525]]* | 26 | 27 | 28 |=. *{color:green}[[29|20100529]]* |
-| 30 | 31 |
+{background:#ddd}. |\2=. 2010 |
+| January | [[July|201007]] |
+| February | [[August|201008]] |
+| March | [[September|201009]] |
+| April | [[October|201010]] |
+| [[May|201005]] | [[November|201011]] |
+| [[June|201006]] | [[December|201012]] |
