@@ -144,7 +144,7 @@ This should take care of the build process for you automagically, but it might t
 
 h1. Part 5 - DB & Server Config
 
-Execute the following SQL queries (use whatever tool you feel most comfortable with. MySQL Tools/workbench will work fine). Note replace 127.0.0.1 with the IP address of where your Connectionserver will be listening.
+Execute the following SQL queries (use whatever tool you feel most comfortable with. MySQL Tools/workbench will work fine, to start mysql from the command line run: mysql -u root -p). Note replace 127.0.0.1 with the IP address of where your Connectionserver will be listening.
 <pre>
 <code>
 use swganh;
