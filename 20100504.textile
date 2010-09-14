@@ -6,7 +6,8 @@ h1. Tuesday (May 04, 2010) - Merge List
 |<.  "issue0001454":http://bugtracker.swganh.org/view.php?id=1454 |=. *{color:red}MERGE* |<. Combat can no longer be initiated while mounted on a vehicle. |
 |<.  "issue0001210":http://bugtracker.swganh.org/view.php?id=1210 |=. *{color:red}MERGE* |<. Entertainer missions should now remove their timer once failed. |
 
-|<.  "issue0001672":http://bugtracker.swganh.org/view.php?id=1210 |=. *{color:red}MERGE* |<. redid movingobject movemet code  |
-|<.  "issue0001811":http://bugtracker.swganh.org/view.php?id=1210 |=. *{color:red}MERGE* |<. foraging will not crash the server anymore on success. ||<. -- |=. *{color:green}DONE* |<. -- |
+|<.  "issue0001672":http://bugtracker.swganh.org/view.php?id=1672 |=. *{color:red}MERGE* |<. redid movingobject movemet code  |
+|<.  "issue0001811":http://bugtracker.swganh.org/view.php?id=1811 |=. *{color:red}MERGE* |<. foraging will not crash the server anymore on success. ||<. -- |=. *{color:green}DONE* |<. -- |
+|<.  "issue0001812":http://bugtracker.swganh.org/view.php?id=1812 |=. *{color:red}MERGE* |<. Bazaar and trade fixes. ||<. -- |=. *{color:green}DONE* |<. -- |
 |<. -- |=. *{color:red}MERGE* |<. -- |
 |<. -- |=. *{color:orange}ONGOING* |<. -- |
