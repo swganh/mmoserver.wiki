@@ -1,0 +1,6 @@
+h1. Tuesday (May 04, 2010) - Merge List
+
+{background:#ddd}. |_. Item |_. Status |_. Comments |
+|<. -- |=. *{color:green}DONE* |<. -- |
+|<. -- |=. *{color:red}TODO* |<. -- |
+|<. -- |=. *{color:orange}ONGOING* |<. -- |
