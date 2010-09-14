@@ -1,13 +1,3 @@
 Welcome to the mmoserver wiki!
 
 If you are looking to get started, please look at "ANH Build Guide":anh-build-guide
-
-h1. Merge Schedule for 2010
-
-{background:#ddd}. |\2=. 2010 |
-| January | [[July|201007]] |
-| February | [[August|201008]] |
-| March | [[September|201009]] |
-| April | [[October|201010]] |
-| [[May|201005]] | [[November|201011]] |
-| [[June|201006]] | [[December|201012]] |
