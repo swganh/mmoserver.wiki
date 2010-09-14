@@ -7,7 +7,7 @@ Install Git for windows from "msysgit":http://code.google.com/p/msysgit/ (downlo
 
 h1. Part 2 - Getting the Source
 
-Go to *http://www.github.com* and create an account
+Go to "Github":http://www.github.com and create an account
 In your github account settings generate a new SSH key
 Note your Git API token (you will need this later)
 
