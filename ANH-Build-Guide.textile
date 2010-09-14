@@ -1,0 +1,162 @@
+h1. Part 1 - Prerequisites
+
+Install Visual Studio 2010 (Free C++ Express should be fine)
+Install MySQL (Version must be > 5.1)
+Install a tool of your choice for querying MySQL such as SQL Tools/Workbench
+Install Git for windows from "msysgit":http://code.google.com/p/msysgit/ (download whatever the latest preview version is)
+
+h1. Part 2 - Getting the Source
+
+Go to *http://www.github.com* and create an account
+In your github account settings generate a new SSH key
+Note your Git API token (you will need this later)
+
+Follow the github guide for setting up an ssh key, or use a pre-existing one: "Key Setup":http://help.github.com/msysgit-key-setup/
+
+test out your github installation by opening a command prompt and typing:
+<pre>
+<code>
+ssh git@github.com
+</code>
+</pre>
+
+you will be asked to confirm Github's SSH key (do so) and then hopefully you see:
+<pre>
+<code>
+ERROR: Hi username! You've successfully authenticated, but GitHub does not provide shell access
+Connection to github.com closed.
+</code>
+</pre>
+
+if you have any problems (such as denied(public key) then you haven't got github setup properly. Refer  to github's help section.
+
+Create a parent folder to store the ANH code.
+Open up a git bash console (You can do this by right clicking on the folder and choosing 'Git bash here')
+
+run the following commands (replacing the details with your relevant account info):
+<pre>
+<code>
+git config --global user.name "username"
+git config --global user.email "email@address"
+git config --global github.user username
+git config --global github.token git_api_key
+git clone git@github.com:swganh/mmoserver.git
+git clone git@github.com:swganh/mmoserverdb.git
+</code>
+</pre>
+
+You should now have 2 folders in your directory - mmoserver and mmoserverdb. These hold the code and db.
+
+In the same bash window (if you have closed it, open it up again) run the following commands:
+<pre>
+<code>
+cd mmoserver
+git checkout develop
+cd ..
+cd mmoserverdb
+git checkout develop
+cd ..
+</code>
+</pre>
+
+Those commands will switch your source code to the lastest development branch which means the most up to date peer reviewed ANH code available.
+
+Now we have the source code, it is time to install the DB.
+
+h1. Part 3 - Installing the DB
+
+go to your mmoserverdb directory and edit the contents of setup.cfg to match your Mysql install
+
+Open up a command prompt (not git bash, a standard windows prompt) and navigate to your database directory. 
+For example if you put the source code in c:\code, you would type:
+<pre>
+<code>
+cd c:\code\mmoserverdb
+</code>
+</pre>
+
+To install your db run the following command:
+<pre>
+<code>
+setup /install all
+</code>
+</pre>
+
+Once the installer is done it is time to build the server itself.
+
+h1. Part 4 - Building the server
+
+run buildserver.bat in the mmoserver folder.
+
+This might take a while... The server downloads all dependencies and builds them, it also downloads the tatooine heighmap and then builds the servers themselves. While waiting the eternity it takes for the first build, you can skip to the next section as there is some DB config we can do.
+
+h1. Part 5 - DB & Server Config
+
+Execute the following SQL queries (use whatever tool you feel most comfortable with. MySQL Tools/workbench will work fine). Note replace address with the IP address of your server
+<pre>
+<code>
+use swganh;
+delete from galaxy where galaxy_id=3;
+update galaxy set address='127.0.0.1' where galaxy_id=2;
+</code>
+</pre>
+
+In order to create accounts you can run the following sql command:
+<pre>
+<code>
+CALL sp_AdminAddAccount(username, password, email)
+</code>
+</pre>
+
+There is some final configuration to go on the server side if you are runnin on windows Vista, 7 or Server 2008 AND you are looking to connect a client from a different computer.
+
+ONLY if this is the case, you will need to alter the BindAddress (to match the IP you want to listen on) in all config files in mmoserver\bin\Debug\config\ NB. connectionserver.cfg has 2 bind addresses to configure.
+
+(The reason for this is Windows vista onwards has a rewritten network stack. Part of the changes include the isolation of different addresses. prior to Vista the network would forward any packets received to all programs listening on the port irrespective of the bound ip address)
+
+h1. Part 6 - Running the server
+
+Once the server has finished building the executable files should be located at mmoserver\bin\Debug\
+You can use the provided ServerStart.bat, or you can start each server manually.
+
+If you are starting manually, please ensure that Connectionserver is started first, and note that when you start a ZoneServer you will be asked to type in which zone you wish to start.
+
+The server (by default) will not show as 'loading...' to clients until 2 zones - tutorial and tatooine are fully started as well as the other non zone servers.
+
+Also note that when you start the zone server some systems will show as [fail]. This is not necessarily a problem. [fail] simply means the data was not available in the database...which for a new server is to be expected (no characters, or player houses etc). [fail] is only a problem if EVERYTHING shows as [fail].
+
+Once both zoneservers have successfulyl started, a client it ready to login.
+
+You can tell a zoneserver has finished loading when you see text like as below:
+<pre>
+<code>
+[14:11:24]WARNING: SYNCHRONOUS SQL STATEMENT: UPDATE config_process_list SET address='127.0.0.1', port=5009, status=2 WHERE name='tatooine';
+[14:11:24] Zone Server startup complete
+[14:11:24] Zone Server:tatooine 945e369 Sun May 16 14:00:08 2010 +0100
+[14:11:24] Welcome to your SWGANH Experience!
+[14:11:24]WARNING: SYNCHRONOUS SQL STATEMENT: SELECT id, address, port, status, active FROM config_process_list WHERE name='connection';
+</code>
+</pre>
+
+h1. Part 7 - Clients
+
+The purpose of this is to get the server up and running, but it is important to devote a little time to clients for completeness.
+
+ANH recommend only using official SWG install disks. Pirated copies are not supported, and although they *may* technically work, they might be infected with malware - not to mention the violation of SOE's copyright.
+
+Once a client is installed, it must be patched to at least 14.1. ANH support using a live install, so those who still have active SWG subscriptions can use their existing installs.
+
+Once the client is installed nad patched you need to also install ANHs custom SWG client available from github downloads section. This installer creates a subdir in your existing SWG installation with all ANH specific stuff.
+
+The ANH client comes with config to conenct to ANH's private TC. Unless you have a tester/dev account, this will not be available to you and so you need to alter the swg2uu_login.cfg file to point to the login server you wish to connect to.
+
+Once this is done, the ANH client can be launched from the installed shortcuts. Note that if you click directly on hte swganh.exe the program will crash. This is because it needs to be passed parameters:
+<pre>
+<code>
+ swganh.exe -- -s Station  subscriptionFeatures=1 gameFeatures=255
+</code>
+</pre>
+
+h1. Part 8 - Troubleshooting
+
+to be continued
