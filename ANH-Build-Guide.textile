@@ -104,10 +104,11 @@ update galaxy set address='127.0.0.1' where galaxy_id=2;
 </code>
 </pre>
 
-In order to create accounts you can run the following sql command (Once snow fixes the procedure):
+In order to create accounts you can run the following sql command:
 <pre>
 <code>
-CALL sp_AdminAddAccount(username, password, email)
+use swganh_config;
+CALL sp_AdminAddAccount('username','password','email@address.com');
 </code>
 </pre>
 
