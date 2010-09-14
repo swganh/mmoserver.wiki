@@ -208,4 +208,6 @@ Once this is done, the ANH client can be launched from the installed shortcuts. 
 
 h1. Part 8 - Troubleshooting
 
+If you are having issues with clone or remote adding, please read through the general setup guide and ensure your public keys are setup properly (for example; generated, in the correct location, and linked to your account): http://help.github.com/git-installation-redirect
+
 to be continued
