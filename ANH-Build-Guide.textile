@@ -126,20 +126,14 @@ If you are starting manually, please ensure that Connectionserver is started fir
 
 The server will show as 'loading...' to clients until at least 2 specific zones - tutorial and tatooine are fully started as well as the other non zone servers.
 
-Also note that when you start the zone server some systems will show as [fail]. This is not necessarily a problem. [fail] simply means the data was not found in the database...which for a new server is to be expected (no characters, or player houses etc). 
-
-[fail] is only a problem if EVERYTHING shows as [fail].
-
 Once both zoneservers have successfully started, a client it ready to login.
 
 You can tell a zoneserver has finished loading when you see text similar to below:
 <pre>
 <code>
-[14:11:24]WARNING: SYNCHRONOUS SQL STATEMENT: UPDATE config_process_list SET address='127.0.0.1', port=5009, status=2 WHERE name='tatooine';
-[14:11:24] Zone Server startup complete
-[14:11:24] Zone Server:tatooine 945e369 Sun May 16 14:00:08 2010 +0100
-[14:11:24] Welcome to your SWGANH Experience!
-[14:11:24]WARNING: SYNCHRONOUS SQL STATEMENT: SELECT id, address, port, status, active FROM config_process_list WHERE name='connection';
+World load complete
+Zone Server Startup complete
+Welcome to your SWGANH Experience!
 </code>
 </pre>
 
