@@ -127,6 +127,13 @@ setup /install all
 </code>
 </pre>
 
+If you plan on using resources, you will need to spawn some:
+<pre>
+<code>
+setup /generateresources
+</code>
+</pre>
+
 Once the installer is done it is time to build the server itself.
 
 h1. Part 4 - Building the server
