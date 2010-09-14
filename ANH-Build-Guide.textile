@@ -5,7 +5,7 @@ Install MySQL (Version must be > 5.1)
 Install a tool of your choice for querying MySQL such as SQL Tools/Workbench
 Install Git for windows from "msysgit":http://code.google.com/p/msysgit/ (download whatever the latest preview version is)
 
-h1. Part 2 - Getting the Source
+h1. Part 2a - Getting the Source
 
 Go to "Github":http://www.github.com and create a free account
 
@@ -33,7 +33,6 @@ if you have any problems (such as denied(public key) then you haven't got github
 Create a parent folder to store the ANH code.
 
 Open up a git bash console (You can do this by right clicking on the folder and choosing 'Git bash here')
-
 run the following commands (replacing the details with your relevant account info):
 <pre>
 <code>
@@ -41,7 +40,16 @@ git config --global user.name "username"
 git config --global user.email "email@address"
 git config --global github.user username
 git config --global github.token git_api_key
+</code>
+</pre>
 
+h1. Part 2b - Getting the Source (No Collaboration)
+
+<b>If you intend to contribute any code/db changes to the ANH project then please skip now to Part 2c</b>
+
+Open up a git bash console (You can do this by right clicking on the folder and choosing 'Git bash here')
+<pre>
+<code>
 git clone git@github.com:swganh/mmoserver.git
 git clone git@github.com:swganh/mmoserverdb.git
 </code>
@@ -63,7 +71,41 @@ cd ..
 
 Those commands will switch your source code to the lastest development branch which means the most up to date peer reviewed ANH code available (Note this code might not be stable).
 
-Now we have the source code, it is time to install the DB.
+Now we have the source code, it is time to install the DB. <b>Please skip to Part 3</b>
+
+h1. Part 2c - Getting the Source (with Collaboration)
+
+<b>If you wish to collaborate on the ANH project then do the following instead of step 2a</b>
+
+To allow collaboration the ANH project is embracing Github's Forking system. In order to do this you fork the ANH project so you have your own copy which you can then modify as you please. If you have changes you wish to submit you can send a 'pull request' to us and we will review your code. Github's general guide for this is "here":http://help.github.com/forking/
+
+Firstly on the ANH mmoserver project page hit the 'Fork' button. Once this is complete do the same on the mmoserverdb page.
+
+Open up a git bash console (You can do this by right clicking on the folder and choosing 'Git bash here')
+<b>replace username with your github username</b>
+<pre>
+<code>
+git clone git@github.com:username/mmoserver.git
+git clone git@github.com:username/mmoserverdb.git
+cd mmoserver
+git remote add upstream git://github.com/swganh/mmoserver.git
+git fetch upstream
+cd ..
+cd mmoserverdb
+git remote add upstream git://github.com/swganh/mmoserverdb.git
+git fetch upstream
+</code>
+</pre>
+
+Now whenever you make a change it is sent to your own github repository.
+
+In order to update your repository with the latest ANH code, do the following in your mmoserver folder and your mmoserverdb folder:
+<pre>
+<code>
+git fetch upstream
+git merge upstream/master
+</code>
+</pre>
 
 h1. Part 3 - Installing the DB
 
