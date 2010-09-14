@@ -2,6 +2,7 @@ h1. Tuesday (May 04, 2010) - Merge List
 
 {background:#ddd}. |_. Item |_. Status |_. Comments |
 |<. issue0001695 |=. *{color:red}MERGE* |<. removes a structure out of the structure deletion queue when it cannot be destroyed |
+|<. issue0001454 |=. *{color:red}TODO* |<. Combat can no longer be initiated while mounted on a vehicle. |
 |<. -- |=. *{color:green}DONE* |<. -- |
 |<. -- |=. *{color:red}MERGE* |<. -- |
 |<. -- |=. *{color:orange}ONGOING* |<. -- |
