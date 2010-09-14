@@ -195,7 +195,7 @@ The purpose of this guide is to get the server up and running, but it is importa
 
 Once a client is installed, it must be patched to at least 14.1. ANH support using a live install, so those who still have active SWG subscriptions can use their existing installs. As with the SWG installation - it is up to you to patch your client from legitimate sources.
 
-Once the client is installed and patched you need to also install ANHs custom SWG client available from github downloads section. This installer creates a subdir in your existing SWG installation with all ANH specific stuff.
+Once the client is installed and patched you need to also install ANHs custom SWG client available from github "here":http://github.com/downloads/swganh/mmoserver/anhclient_setup.exe. This installer creates a subdir in your existing SWG installation with all ANH specific stuff.
 
 The ANH client comes with config to conenct to ANH's private TC. Unless you have a tester/dev account, this will not be available to you and so you need to alter the swg2uu_login.cfg file to point to the login server you wish to connect to.
 
