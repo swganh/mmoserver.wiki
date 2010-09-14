@@ -50,8 +50,8 @@ h1. Part 2b - Getting the Source (No Collaboration)
 Open up a git bash console (You can do this by right clicking on the folder and choosing 'Git bash here')
 <pre>
 <code>
-git clone git@github.com:swganh/mmoserver.git
-git clone git@github.com:swganh/mmoserverdb.git
+git clone git://github.com/swganh/mmoserver.git
+git clone git://github.com/swganh/mmoserverdb.git
 </code>
 </pre>
 
