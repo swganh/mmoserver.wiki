@@ -57,3 +57,127 @@ On git the default branch is called the "master" branch. At SWG:ANH this is conc
 After a release branch has passed through it's RC phase of testing it is the Release Manager's duty to merge the release branch into the stable branch and publish all release materials (for example, creating the latest source tarball or windows installer and uploading them to the release site). Once this is done a new release branch is created for development on the next milestone.
 
 This means that only code that has been peer reviewed and signed off by QA ever makes it into the stable master branch, which is important considering this is the branch that will be used by most end users to keep their server's up-to-date with the latest releases.
+
+h1. Use Case: Fixing a Bug From Mantis
+
+Now that a bit of the basics have been covered lets look at a real world example of how this developer workflow works. To do that we'll take a look at one of the more common tasks around here, fixing a bug listed in mantis.
+
+The first thing we'll want to do when beginning to tackle any new problem is to create a new branch. With Git GUI this is easily done by going to Branch -> Create and setting it up as shown in the image below.
+
+[[Image:DevProcessBugfix1.png]]
+
+*Note: All features and bugs must be registered with mantis, the ID number that mantis generates for this is the issue id. This id will then be used in naming your branch in the following manner: issueMANTIS_ID (eg., issue0000001)'*
+
+*Second Note: All feature branches MUST be branched off the 'develop' branch. If this branch isn't showing in your local branches perform the above steps being sure to select the 'Match Tracking Branch Name' option and the 'origin/develop' branch.*
+
+This puts the current working directory in the new branch ready for the necessary changes to address the bug at hand. The image below shows the state of Git GUI after making the branch, note that just under the menu the current branch is listed and the status bar at the bottom displays the output of the most recent action.
+
+[[Image:DevProcessBugfix2.png]]
+
+In this example an issue is fixed with the PingServer project where an error was being logged directly to standard output rather than through the log library. It is a simple fix enough and after making the changes it's time to bring up Git GUI again to save them and share them with the rest of the team. If the Git GUI window hasn't been closed the Rescan button will display the latest state of the git environment as shown below.
+
+[[Image:DevProcessBugfix3.png]]
+
+The above image shows the file that was modified in the Unstaged Changes section, an unstaged change means that git is aware that a change (or changes) has been made within the repository. The right hand side shows the "diff" of the changes to the selected file, for more information on reading a diff see the Use Case for performing a Peer Review.
+
+In order for a change to be committed it needs to be added to the "staging area", a collection of changes to be included in a commit. This concept may be a bit strange at first, especially for anyone coming over from other version control systems such as SVN but fear not, in time the staging area becomes a handy tool for managing which files do and do not make it into a commit.
+
+To stage a file use the Commit -> Stage to Commit command or it's shortcut Ctrl-T, however, the most common action is to stage all changed files, this can be done using the Stage Changed button on the main Git GUI screen. Once the changes have been staged an appropriate comment should be set and the Commit button hit.
+
+[[Image:DevProcessBugfix4.png]] 
+
+*NOTE: If the change that's being committed is to fix a mistake in the previous commit tick the "Amend Last Commit" and leave the message at the default, this will squash the two commits into one and "hide" the mistake!*
+
+Once committed the main window will show an updated status that lists the commit hash and log message.
+
+[[Image:DevProcessBugfix5.png]]
+
+Now that the fix is complete it's ready to be reviewed by another member of the team before being included in the latest development line. To do that hit the Push button on the main screen to bring up the Push dialog and fill it out as shown below.
+
+[[Image:DevProcessBugfix6.png]]
+
+By default the current branch should be selected, if not select the current branch and make sure the Remote Destination Repository is set to *origin* and that all options in the Transfer Options are unchecked, then hit the Push button. That's it, now the fix is ready for review! Update the related mantis ticket and head to the IRC channel to find a core developer to assist with the Peer Review.
+
+h2. TL:DR for Bash Users
+
+If using the command line the below is a simplified version of the above workflow:
+
+1) Create a new branch of of develop for the change:
+<pre>
+<code>
+ git checkout -b issue0000001 develop
+</code>
+</pre>
+
+2) List modifications:
+<pre>
+<code>
+ git status
+</code>
+</pre>
+
+3) Add changes to staging area
+<pre>
+<code>
+ git add .
+
+// or
+ git add path/to/filename
+</code>
+</pre>
+
+4) Commit code
+<pre>
+<code>
+ git commit -m "Log message"
+
+ // or to commit all changed files without explicitly adding them run
+ git commit -a -m "Log message"
+</code>
+</pre>
+
+5) Finally push the changes on up
+<pre>
+<code>
+ git push origin issue0000001
+</code>
+</pre>
+
+h1. Use Case: Peer Reviewing a Bug Fix
+
+Core developers are responsible for spending a portion of their time reviewing others code and making themselves available for peer review, this helps to improve the overall quality of code going into the project by forcing developers to think critically about their own work as well as that of others. In this example a bug that was fixed in the previous use case has been updated on the mantis tracker that it's ready for review. To begin reviewing a branch of code perform a pull to make sure you have the latest changes by going to *Remote -> Fetch From -> origin*. Then create a local tracking branch to review the change by going to Branch -> Create..., the image below shows the options necessary to checkout the fix for issue 0000001.
+
+[[Image:DevProcessReview1.png]]
+
+Once on the correct branch it's time to review the changes. Git GUI makes this a snap with the *Repository -> Visualize issue0000001's History* command which brings up the window shown below.
+
+[[Image:DevProcessReview2.png]]
+
+The window above provides all the tools necessary to view every change made in the entire history of this line of development! In this example though, only the most recent change is being reviewed and it is selected by default. The bottom left of this screen shows the diff of the changes, a visual depiction of all the changes made in a commit. Each change listed in a diff starts with a tag wrapped in @@ that lists the lines affected by a particular change in the content of a file. Beside each of the lines is either a space, a minus sign or a plus sign. A space beside a line indicates no change while a minus sign indicates a line that has been deleted or modified. Note that lines with a minus sign show the state of the line before a change was made. Plus signs indicate added lines or the new content of changed lines.
+
+In the above diff we note a slight error in the last commit that the original developer overlooked, the log statement has used a %d placeholder used for printing out numbers while a string was passed as an argument. This highlights the point of performing peer reviews, to help in catching mistakes before they ever make it to the main testing branch. Now the reviewer can point out this issue to the original developer who can then implement the necessary fix. Once that's done the issue can be considered to have passed review and the mantis ticket can be updated to state that the fix is ready to be merged into the main testing branch.
+
+h2. TL:DR for Bash Users
+
+To do the above in the Bash prompt run the following:
+
+1) Do a pull to grab the latest code
+<pre>
+<code>
+ git pull
+</code>
+</pre>
+
+2) Checkout the bug branch
+<pre>
+<code>
+ git checkout issue0000001
+</code>
+</pre>
+
+3) Display the diff of the last X changes relevant to the fix
+<pre>
+<code>
+ git diff HEAD~X
+</code>
+</pre>
