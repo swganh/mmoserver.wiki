@@ -1,5 +1,7 @@
 Welcome to the mmoserver wiki!
 
+If you are looking to get started, please look at "ANH Build Guide":anh-build-guide
+
 h1. Merge Schedule for 2010
 
 {background:#ddd}. |\2=. 2010 |
