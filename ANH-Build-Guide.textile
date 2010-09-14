@@ -31,6 +31,7 @@ Connection to github.com closed.
 if you have any problems (such as denied(public key) then you haven't got github setup properly. Refer  to github's help section.
 
 Create a parent folder to store the ANH code.
+
 Open up a git bash console (You can do this by right clicking on the folder and choosing 'Git bash here')
 
 run the following commands (replacing the details with your relevant account info):
@@ -68,6 +69,7 @@ h1. Part 3 - Installing the DB
 go to your mmoserverdb directory and edit the contents of setup.cfg to match your Mysql install
 
 Open up a command prompt (not git bash, a standard windows prompt) and navigate to your database directory. 
+
 For example if you put the source code in c:\code, you would type:
 <pre>
 <code>
