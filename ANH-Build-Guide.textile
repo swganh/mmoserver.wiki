@@ -1,6 +1,6 @@
 h1. Part 1 - Prerequisites
 
-Install Visual Studio 2010 (Free C++ Express should be fine)
+Install Visual Studio 2013 (Free C++ Express should be fine)
 Install MySQL (Version must be > 5.1) *While installing be sure to tick the option to add MySQL to your PATH.
 Install a tool of your choice for querying MySQL such as SQL Tools/Workbench
 Install Git for windows from "msysgit":http://code.google.com/p/msysgit/ (download whatever the latest preview version is)
