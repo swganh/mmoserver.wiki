@@ -3,9 +3,11 @@ h1. Part 1 - Prerequisites
 Install Visual Studio 2013 (Free C++ Express should be fine)
 Install MySQL (Version must be > 5.1) *While installing be sure to tick the option to add MySQL to your PATH.
 Install a tool of your choice for querying MySQL such as SQL Tools/Workbench
-Install Git for windows from "msysgit":http://code.google.com/p/msysgit/ (download whatever the latest preview version is)
+Install Git for windows from "Git for Windows":https://gitforwindows.org/ (download whatever the latest preview version is)
 
-h1. Part 2a - Getting the Source
+***
+
+h1. Part 2 - Getting the Source
 
 Go to "Github":http://www.github.com and create a free account
 
@@ -43,7 +45,7 @@ git config --global github.token git_api_key
 </code>
 </pre>
 
-h1. Part 2b - Getting the Source (No Collaboration)
+h1. Part 3a - Getting the Source (No Collaboration)
 
 <b>If you intend to contribute any code/db changes to the ANH project then please skip now to Part 2c</b>
 
@@ -73,7 +75,7 @@ Those commands will switch your source code to the lastest development branch wh
 
 Now we have the source code, it is time to install the DB. <b>Please skip to Part 3</b>
 
-h1. Part 2c - Getting the Source (with Collaboration)
+h1. Part 3b - Getting the Source (with Collaboration)
 
 <b>If you wish to collaborate on the ANH project then do the following instead of step 2a</b>
 
@@ -107,7 +109,7 @@ git merge upstream/master
 </code>
 </pre>
 
-h1. Part 3 - Installing the DB
+h1. Part 4 - Installing the DB
 
 go to your mmoserverdb directory and edit the contents of setup.cfg to match your Mysql install
 
@@ -136,13 +138,13 @@ setup /generateresources
 
 Once the installer is done it is time to build the server itself.
 
-h1. Part 4 - Building the server
+h1. Part 5 - Building the server
 
 run buildserver.bat which can be found in the mmoserver folder. 
 
 This should take care of the build process for you automagically, but it might take a while... The server downloads all dependencies and builds them, it also downloads the tatooine heighmap and then builds the servers themselves. While waiting the eternity it takes for the first build, you can skip to the next section as there is some DB config we can do.
 
-h1. Part 5 - DB & Server Config
+h1. Part 6 - DB & Server Config
 
 Execute the following SQL queries (use whatever tool you feel most comfortable with. MySQL Tools/workbench will work fine, to start mysql from the command line run: *mysql -u root -p*). Note replace 127.0.0.1 with the IP address of where your Connectionserver will be listening.
 <pre>
@@ -167,7 +169,7 @@ ONLY if this is the case, you will need to alter the BindAddress (to match the I
 
 (The reason for this is Windows vista onwards has a rewritten network stack. Part of the changes include the isolation of different addresses. prior to Vista the network would forward any packets received to all programs listening on the port irrespective of the bound ip address)
 
-h1. Part 6 - Running the server
+h1. Part 7 - Running the server
 
 Once the server has finished building the executable files can be found at mmoserver\bin\Debug\
 You can use the provided ServerStart.bat, or you can start each server manually.
@@ -187,7 +189,7 @@ Welcome to your SWGANH Experience!
 </code>
 </pre>
 
-h1. Part 7 - Clients
+h1. Part 8 - Clients
 
 The purpose of this guide is to get the server up and running, but it is important to devote a little time to clients for completeness.
 
@@ -206,6 +208,6 @@ Once this is done, the ANH client can be launched from the installed shortcuts. 
 </code>
 </pre>
 
-h1. Part 8 - Troubleshooting
+h1. Part 9 - Troubleshooting
 
 to be continued
